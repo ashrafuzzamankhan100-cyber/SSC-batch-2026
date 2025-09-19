@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSC Reunion Registration Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1515169067865-5387a5af1e4b') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    .form-container {
+      width: 420px;
+      margin: 50px auto;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 30px;
+      border-radius: 10px;
+      color: white;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #FFD700;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    input[type="submit"] {
+      background: #FFD700;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="submit"]:hover {
+      background: #FFA500;
+    }
+
+    .payment-info {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .payment-info img {
+      max-width: 200px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>SSC Reunion 2026 Registration From</h2>
+    <form action="https://formspree.io/f/xeolyzey" method="POST">
+      <label for="name">পুরো নাম:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="batch">SSC Batch:</label>
+      <input type="text" id="batch" name="batch" required>
+
+      <label for="phone">মোবাইল নাম্বার:</label>
+      <input type="tel" id="phone" name="phone" required>
+
+      <label for="email">ইমেইল:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="address">বর্তমান ঠিকানা:</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+      
+      <label>লিঙ্গ:</label>
+      <input type="radio" name="gender" value="পুরুষ" required> পুরুষ
+      <input type="radio" name="gender" value="মহিলা"> মহিলা<br>
+
+      <label for="photo">ফটো আপলোড:</label>
+      <input type="file" id="photo" name="photo" accept="image/*" required><br>
+
+      <label for="nid">NID আপলোড:</label>
+      <input type="file" id="nid" name="nid" accept="image/*" required><br>
+    </fieldset>
+ 
+      
+      <label>টি-শার্ট সাইজ</label>
+      <select name="tshirt">
+        <option value="">সাইজ নির্বাচন করুন</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+        <option>XXL</option>
+      </select>
+
+      <label>অতিথি সংখ্যা</label>
+       <select name="tshirt">
+        <option value="">অতিথি সংখ্যা সিলেক্ট করুন</option>
+        <option>০১</option>
+        <option>০২</option>
+        <option>০৩</option>
+        <option>০৪</option>
+      </select>
+      
+
+      <label for="payment">ফি পেমেন্ট মেথড:</label>
+      <select id="payment" name="payment" required onchange="showPaymentInfo()">
+        <option value="">-- সিলেক্ট করুন --</option>
+        <option value="bkash">bKash</option>
+        <option value="nagad">Nagad</option>
+        <option value="rocket">Rocket</option>
+        <option value="cash">Cash</option>
+      </select>
+
+      <!-- Payment Info Sections -->
+      <div id="bkash-info" class="payment-info">
+        <p><b>bKash Payment</b><br> বিকাশ পার্সোনাল নাম্বারে সেন্ড মানি করুন(২% চার্জ সহ)</b><br>Send to: 01XXXXXXXXX</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/BKash-logo.png" alt="bKash QR">
+      </div>
+
+      <div id="nagad-info" class="payment-info">
+        <p><b>Nagad Payment</b><br>নগদ পার্সোনাল নাম্বারে সেন্ডমানি করুন (২% চার্জ সহ)</b><br>Send to: 01XXXXXXXXX</p>
+        <img src="https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png" alt="Nagad QR">
+      </div>
+
+      <div id="rocket-info" class="payment-info">
+        <p><b>Rocket Payment</b><br>রকেট পার্সোনাল নাম্বরে সেন্ডমানি করুন (২% চার্জ সহ)</b><br>Send to: 01XXXXXXXXX</p>
+        <img src="https://upload.wikimedia.org/wikipedia/en/4/4d/Dutch-Bangla_Bank_Rocket_logo.png" alt="Rocket QR">
+      </div>
+
+<label for="phone">ওয়ালেট নাম্বার:</label>
+      <input type="tel" id="phone" name="phone" required>
+<label for="phone">ট্রানজেকশন নাম্বার:</label>
+      <input type="text" id="phone" name="phone" required>
+
+      <div id="cash-info" class="payment-info">
+        <p><b>Cash Payment</b><br>রিইউনিয়নের দিনে কাউন্টার থেকে জমা দিন।</p>
+      </div>
+
+      <input type="submit" value="রেজিস্ট্রেশন করুন">
+    </form>
+  </div>
+
+  <script>
+    function showPaymentInfo() {
+      let paymentMethod = document.getElementById("payment").value;
+
+      // সব হাইড করো
+      document.querySelectorAll(".payment-info").forEach(el => el.style.display = "none");
+
+      // যেটা সিলেক্ট হয়েছে সেটা দেখাও
+      if (paymentMethod) {
+        document.getElementById(paymentMethod + "-info").style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
